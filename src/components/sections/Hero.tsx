@@ -18,7 +18,7 @@ export function Hero() {
   };
 
   return (
-    <section id="top" className="relative overflow-hidden pt-48 pb-16 sm:pt-60 sm:pb-24">
+    <section id="top" className="relative overflow-hidden pt-56 pb-16 sm:pt-60 sm:pb-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         <div>
           <motion.p
@@ -104,20 +104,20 @@ export function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-6 top-10 bottom-6 border border-border bg-paper-deep/60"
-          />
-          <motion.img
-            src={portrait}
-            alt="Ink illustration of Mahatma Gandhi in profile"
-            width={1024}
-            height={1280}
-            className="relative mx-auto w-[72%] max-w-sm opacity-90 mix-blend-multiply lg:w-full lg:max-w-md"
+          <motion.div
+            className="relative mx-auto w-[78%] max-w-sm border border-border bg-paper-deep/60 p-2 sm:p-3 lg:w-full lg:max-w-md"
             style={{ transform: `translateY(${offset * -0.05}px)` }}
             animate={{ y: [0, -6, 0] }}
             transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          />
+          >
+            <img
+              src={portrait}
+              alt="Portrait of Mahatma Gandhi"
+              width={1024}
+              height={1024}
+              className="aspect-square w-full object-cover"
+            />
+          </motion.div>
           <p className="relative mt-4 text-center text-[11px] uppercase tracking-[0.2em] text-ink/80">
             Mohandas K. Gandhi &middot; 1869&ndash;1948
           </p>
