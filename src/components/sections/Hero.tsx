@@ -105,18 +105,24 @@ export function Hero() {
           transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.div
-            className="relative mx-auto w-[78%] max-w-sm border border-border bg-paper-deep/60 p-2 sm:p-3 lg:w-full lg:max-w-md"
+            className="relative mx-auto w-[78%] max-w-sm overflow-hidden border border-border bg-paper-deep/60 p-2 sm:p-3 lg:w-full lg:max-w-md"
             style={{ transform: `translateY(${offset * -0.05}px)` }}
             animate={{ y: [0, -6, 0] }}
             transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
           >
-            <img
-              src={portrait}
-              alt="Portrait of Mahatma Gandhi"
-              width={1024}
-              height={1024}
-              className="aspect-square w-full object-cover"
-            />
+            <div className="relative overflow-hidden">
+              <img
+                src={portrait}
+                alt="Portrait of Mahatma Gandhi"
+                width={1024}
+                height={1024}
+                className="aspect-square w-full object-cover sepia-[0.12] contrast-[1.03]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_52%,var(--color-paper)_100%)]"
+              />
+            </div>
           </motion.div>
           <p className="relative mt-4 text-center text-[11px] uppercase tracking-[0.2em] text-ink/80">
             Mohandas K. Gandhi &middot; 1869&ndash;1948
